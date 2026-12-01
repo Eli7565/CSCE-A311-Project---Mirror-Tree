@@ -1,5 +1,67 @@
 // GameTree class code file
+#include "GameTree.h"
 
+
+GameTree::GameTree(Node* root = nullptr) : root(root) {}
+
+GameTree::~GameTree() {
+  delete root;
+}
+
+void GameTree::setRoot(Node* newRoot) {
+  root = newRoot;
+}
+Node* GameTree::getRoot() {
+  return root;
+}
+
+
+void GameTree::add(int eventID, int comDiff, int nodeID) {      // add a node (using nodeID as a binary search term to decide position)
+  if (root == nullptr) {
+    root = new Node(eventID, comDiff, nodeID);
+    return;
+  }
+
+  Node* temp = root;
+
+  while(temp) {
+    if (nodeID < temp->getNodeID()) {
+      if (temp->getLeft() == nullptr) {
+        temp->setLeft(new Node(eventID, comDiff, nodeID));
+        return;
+      }
+      else
+        temp = temp->getLeft();
+    }
+    else if (nodeID >= temp->getNodeID()) {
+      if (temp->getRight() == nullptr) {
+        temp->setRight(new Node(eventID, comDiff, nodeID));
+        return;
+      }
+      else
+        temp = temp->getRight();
+    }
+  }
+}
+
+
+void GameTree::clearNode(int nodeID) {    // deletes node and all child nodes
+  if (root == nullptr)
+    return;
+
+  Node* temp = root;
+
+  while(temp) {
+    if (nodeID < temp->getNodeID())
+      temp = temp->getLeft();
+    else if (nodeID > temp->getNodeID())
+      temp = temp->getRight();
+    else {
+      delete temp;          // will call deconstructor for node and remove all child nodes
+      return;
+    }
+  }
+}
 
 
 
