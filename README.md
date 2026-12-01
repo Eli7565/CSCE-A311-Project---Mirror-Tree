@@ -10,3 +10,4 @@ Layout:
   5. main.cpp - wear the program is run and tested
   6. Events.cpp - stores Event struct and all different possible events for the game
   7. Combat.cpp - stores combat functions and processes for the game
+  8. Sorting.cpp - stores sorting functions
