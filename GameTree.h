@@ -1,4 +1,4 @@
-# GameTree class header file
+// GameTree class header file
 
 class GameTree {
 
