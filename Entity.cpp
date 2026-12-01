@@ -6,7 +6,7 @@
 #include <array>
 #include <iostream>
 
-Entity::Entity(std::string entityName, int attack, int defense, int health, int maxHealth, int isPlayer) : name(entityName), ATK(attack), DEF(defense), HP(health), maxHP(maxHealth), role(isPlayer) {}
+Entity::Entity(std::string entityName, int attack, int defense, int health, int maxHealth, bool isPlayer = false) : name(entityName), ATK(attack), DEF(defense), HP(health), maxHP(maxHealth), playerRole(isPlayer) {}
 Entity::~Entity() {}
 
 
@@ -42,12 +42,16 @@ void Entity::attackOpp(Entity opponent) {
 }
 
 void Entity::takeDamage(int dmg) {
-  if (isDefending() == true)
-    float dmgBlock = defCall();
+  if (isDefending() == true)        // call boolean operation to check if entity is defending (combat function -> Combat.cpp)
+    int dmgBlock = defCall(playerRole);    // call int function to find amount of damage blocked (sort funtion -> Sorting.cpp)
+
+  health -= int(dmg - dmgBlock)
 }
 
-void Entity::heal() {
-
+void Entity::heal(int amount) {
+  HP += amount;
+  if (HP > maxHP)
+    setHP(maxHP);
 }
 
 // basic functionality operations
