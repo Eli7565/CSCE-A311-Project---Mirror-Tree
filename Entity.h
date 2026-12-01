@@ -13,9 +13,9 @@ public:
   Entity(std::string entityName, int attack, int defense, int health, int maxHealth, bool isPlayer = false) : name(entityName), ATK(attack), DEF(defense), HP(health), maxHP(maxHealth), playerRole(isPlayer);
   ~Entity();
 // combat specific functions
-  void attackOpp();
-  void takeDamage();
-  void heal();
+  void attackOpp(Entity opponent);
+  void takeDamage(int dmg);
+  void heal(int amount);
 // basic functionality class operations
   void setName(std::string newName);
   void setATK(int newATK);
