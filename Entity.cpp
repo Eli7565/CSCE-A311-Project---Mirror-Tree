@@ -1,0 +1,97 @@
+// Entity class code file
+#include "Entity.h"
+#include "Sorting.cpp"
+#include <string>
+#include <list> 
+#include <array>
+#include <iostream>
+
+Entity::Entity(std::string entityName, int attack, int defense, int health, int maxHealth, int isPlayer) : name(entityName), ATK(attack), DEF(defense), HP(health), maxHP(maxHealth), role(isPlayer) {}
+Entity::~Entity() {}
+
+
+// combat helper functions
+
+void Entity::attackOpp(Entity opponent) {
+  // call random sort problem generator
+  std::string answer;    // will be in format of x,y,z with x, y, and z as integers in one string
+  std::list<char> chars(answer.begin(), answer.end());
+  std::array<int> answers;
+  float dmgMod = 0;    // stores the modification for damage
+  cin >> answer;
+
+  for (char c : chars) {
+    if (int(c) > 47 && int(c) <= 57) 
+      answers.push_back(int(c) - 48);      // uses ASCII value to convert to original integer
+  }
+
+  // call answer check with array answers that returns integer
+  int isCorrect = 2;    // TEMP VARIABLE
+
+  if (isCorrect == 0) 
+    dmgMod = 0;
+  else if (isCorrect == 1)
+    dmgMod = 0.5;
+  else if (isCorrect == 2)
+    dmgMod = 1;
+  else if (isCorrect == 3)
+    dmgMod = 1.25;
+
+
+  opponent.takeDamage(int(ATK * dmgMod));
+}
+
+void Entity::takeDamage(int dmg) {
+  if (isDefending() == true)
+    float dmgBlock = defCall();
+}
+
+void Entity::heal() {
+
+}
+
+// basic functionality operations
+
+void Entity::setName(std::string newName) {
+  name = newName;
+}
+
+void Entity::setATK(int newATK) {
+  ATK = newATK;
+}
+
+void Entity::setDEF(int newDEF) {
+  DEF = newDEF;
+}
+
+void Entity::setHP(int newHP) {
+  HP = newHP;
+}
+
+void Entity::setMaxHP(int newMaxHP) {
+  maxHP = newMaxHp;
+}
+
+std::string Entity::getName() {
+  return name;
+}
+
+int Entity::getATK() {
+  return ATK;
+}
+
+int Entity::getDEF() {
+  return DEF;
+}
+
+int Entity::getHP() {
+  return HP;
+}
+
+int Entity::getMaxHP() {
+  return maxHP;
+}
+
+
+
+
