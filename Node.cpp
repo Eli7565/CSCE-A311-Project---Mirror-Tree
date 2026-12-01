@@ -1,4 +1,4 @@
-# Node class code file
+// Node class code file
 
 
 
