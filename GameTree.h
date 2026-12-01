@@ -10,5 +10,5 @@ public:
   void setRoot(Node* newRoot);
   Node* getRoot();
   void add(int eventID, int comDiff);
-  void remove(int nodeID);
+  void clearPath(int nodeID);
 };
