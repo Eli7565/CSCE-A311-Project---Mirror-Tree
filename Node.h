@@ -14,6 +14,7 @@ public:
   Node* getRight();
   int getEvent();
   int getDiff();
+  int getNodeID();
   void setLeft(Node* newLeft);
   void setRight(Node* newRight);
   void setEvent(int newEvent);
