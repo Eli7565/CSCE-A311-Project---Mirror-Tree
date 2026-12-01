@@ -1,3 +1,3 @@
-# CSCE A311 Project
-# Creator: Eli Metier
+// CSCE A311 Project
+// Creator: Eli Metier
 
