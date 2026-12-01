@@ -5,6 +5,8 @@ This is a project for CSCE A311. It is a game where you have to decide your next
 Layout:
   1. GameTree.cpp - stores the GameTree class
   2. GameTree.h - acts as GameTree's header file
-  3. main.cpp - wear the program is run and tested
-  4. Events.cpp - stores Event struct and all different possible events for the game
-  5. Combat.cpp - stores combat functions and processes for the game
+  3. Node.cpp - stores Node class for GameTree class
+  4. Node.h - acts as Node's header file
+  5. main.cpp - wear the program is run and tested
+  6. Events.cpp - stores Event struct and all different possible events for the game
+  7. Combat.cpp - stores combat functions and processes for the game
