@@ -1,4 +1,4 @@
-# Node class header file
+// Node class header file
 
 class Node {
 
