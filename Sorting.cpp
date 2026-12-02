@@ -204,7 +204,12 @@ void heapSortHelper(vector<int> array, int size = 10, int i) {
 }
 
 
-
+int getSortQues(vector<SortBattle> arr) {
+  srand(time(nullptr));
+  int index = rand() % 6;
+  int answersCorrect = arr[index]->genQues();
+  return answersCorrect;
+}
 
 
 
