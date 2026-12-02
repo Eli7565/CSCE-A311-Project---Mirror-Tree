@@ -17,6 +17,7 @@ struct SortQuiz {
   int answer1;
   int answer2;
   int answer3;
+  SortQuiz(std::string qu1, std::string qu2, std::string qu3, int a1, int a2, int a3) : q1(qu1), q2(qu2), q3(qu3), answer1(a1), answer2(a2), answer3(a3) {}
 };
 
 struct SortBattle {
