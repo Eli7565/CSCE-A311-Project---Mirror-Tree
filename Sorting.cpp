@@ -66,13 +66,35 @@ struct SortBattle {
     }
 
     // call answer check function
-    int answersCorrect = 2;
+    int answersCorrect = checkAnswers();
 
     return answersCorrect;
  }
 
 
-  int checkAnswers();
+  int checkAnswers() {
+    vector<int> ansSheet = qArray;
+    if (sortName == "selection")
+      selectionSort(ansSheet);
+    else if (sortName == "insertion")
+      insertionSort(ansSheet);
+    else if (sortName == "bubble")
+      bubbleSort(ansSheet);
+    else if (sortName == "quick")
+      quickSort(ansSheet);
+    else if (sortName == "shell")
+      shellSort(ansSheet);
+    else
+      heapSort(ansSheet);
+
+    int count = 0;
+    for (int i = 0; i < 3; i++) {
+      if (indexArray[i] == answers[i])
+        count++;
+    }
+
+    return count;
+  }
 
 
   SortBattle(std::string n, int s = 10) : sortName(n), size(s) {}
