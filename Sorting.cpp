@@ -28,7 +28,7 @@ struct SortBattle {
   vector<int> answers;
 
 
-  int SortBattle::genQues() {          // generates a question for battle actions and returns number of correct answers
+  int genQues() {          // generates a question for battle actions and returns number of correct answers
     std::srand(std::time(nullptr));
     int var1;
   
