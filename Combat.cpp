@@ -2,6 +2,7 @@
 // Turn-based, and to attack or defend, you have to answer a question on sorting
 #include "Sorting.cpp"
 #include "Entity.h"
+using namespace std;
 
 void runBattle(Entity Player, Entity Enemy) {
   srand(time(nullptr));
@@ -19,20 +20,42 @@ void runBattle(Entity Player, Entity Enemy) {
 
     turnDef = playerMenu(Player);
     if (turnDef == 0) 
-      defend(Player);
+      Player->setDefStatus(true);
     else if (turnDef == 1)
       Player.attackOpp(Enemy);
     else
       Player.heal(Player->getDEF() * 0.25);
     
     if (a == 0) 
-      Enemy.heal(Enemy->getDEF() * 0.25);
+      Enemy.heal(Enemy->getDEF() * 0.15);      // enemies can only heal 15% of their def stat to keep from infinite battles
     else
       Enemy.attackOpp(Player);
+
+    Player->setDefStatus(false);      // ends player's dmg block before new turn
   
 }
 
-
+int playerMenu(Player) {
+  while (Player) {
+    cout << "Actions:\n1. Defend\n2. Attack\n3. Heal\n4. See Stats\n";
+    int action;
+    cin >> action;
+    if (action == 4) {
+      Player->getStats();
+      continue;
+    }
+    else if (action == 1)
+      return 0;
+    else if (action == 2)
+      return 1;
+    else if (action == 3)
+      return 2;
+    else {
+      cout << "Your input is invalid, please try again.\n";
+      continue;
+    }
+  }
+}
 
 
 
