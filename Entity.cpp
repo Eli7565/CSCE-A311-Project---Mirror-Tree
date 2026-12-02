@@ -6,7 +6,7 @@
 #include <array>
 #include <iostream>
 
-Entity::Entity(std::string entityName, int attack, int defense, int health, int maxHealth, bool isPlayer = false) : name(entityName), ATK(attack), DEF(defense), HP(health), maxHP(maxHealth), playerRole(isPlayer) {}
+Entity::Entity(std::string entityName, int attack, int defense, int health, int maxHealth, bool isPlayer = false, bool isDef = false) : name(entityName), ATK(attack), DEF(defense), HP(health), maxHP(maxHealth), playerRole(isPlayer), isDefending(isDef) {}
 Entity::~Entity() {}
 
 
