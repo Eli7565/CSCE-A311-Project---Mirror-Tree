@@ -204,12 +204,27 @@ void heapSortHelper(vector<int> array, int size = 10, int i) {
 }
 
 
-int getSortQues(vector<SortBattle> arr) {
+int getSortQues(vector<SortBattle> arr) {      // middle way for sort structs to be randomly chosen for genQues() function
   srand(time(nullptr));
   int index = rand() % 6;
   int answersCorrect = arr[index]->genQues();
   return answersCorrect;
 }
+
+
+vector<SortBattle> createSortStructs() {      // initializer function for sorting structs
+  // selection sort
+  vector<SortBattle> array;
+  array.push_back(SortBattle("Selection"));
+  array.push_back(SortBattle("Insertion"));
+  array.push_back(SortBattle("Bubble"));
+  array.push_back(SortBattle("Quick"));
+  array.push_back(SortBattle("Shell"));
+  array.push_back(SortBattle("Heap"));
+
+  return array;
+}
+
 
 
 
