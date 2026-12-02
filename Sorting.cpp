@@ -57,6 +57,8 @@ struct SortBattle {
       count++;
     }
     cout << "]" << endl;
+
+    cout << "Your answer (x,y,z): ";
  }
 
 
