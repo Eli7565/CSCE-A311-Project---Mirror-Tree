@@ -42,7 +42,7 @@ void Entity::attackOpp(Entity opponent) {
 
 void Entity::takeDamage(int dmg) {
   int dmgBlock = 0;
-  if (isDefending() == true)        // call boolean operation to check if entity is defending (combat function -> Combat.cpp)
+  if (isDefending == true)        // call boolean operation to check if entity is defending (combat function -> Combat.cpp)
     dmgBlock = defCall(); 
 
   health -= int(dmg - dmgBlock)
