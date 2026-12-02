@@ -55,6 +55,33 @@ void Entity::heal(int amount) {
     setHP(maxHP);
 }
 
+int Entity::defCall() {
+  getSortQues();        // generates a random sort struct to use for a question
+  std::string answer;    // will be in format of x,y,z with x, y, and z as integers in one string
+  std::list<char> chars(answer.begin(), answer.end());
+  std::array<int> answers;
+  float defMod;    // stores the modification for defense
+  cin >> answer;
+
+  for (char c : chars) {
+    if (int(c) > 47 && int(c) <= 57) 
+      answers.push_back(int(c) - 48);      // uses ASCII value to convert to original integer
+  }
+
+  
+  int isCorrect = 2;    // TEMP VARIABLE
+
+  if (isCorrect == 0) 
+    dmgMod = 0;
+  else if (isCorrect == 1)
+    dmgMod = 0.5;
+  else if (isCorrect == 2)
+    dmgMod = 1;
+  else if (isCorrect == 3)
+    dmgMod = 1.25;
+}
+
+
 // basic functionality operations
 
 void Entity::setName(std::string newName) {
