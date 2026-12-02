@@ -77,6 +77,14 @@ void Entity::setMaxHP(int newMaxHP) {
   maxHP = newMaxHp;
 }
 
+void Entity::setDefStatus(bool newBoolean) {
+  isDefending = newBoolean;
+}
+
+void Entity::setRole(bool newRole) {
+  playerRole = newRole;
+}
+
 std::string Entity::getName() {
   return name;
 }
@@ -97,6 +105,13 @@ int Entity::getMaxHP() {
   return maxHP;
 }
 
+bool Entity::getDefStatus() {
+  return isDefending;
+}
+
+bool Entity::getRole() {
+  return playerRole;
+}
 
 
 
