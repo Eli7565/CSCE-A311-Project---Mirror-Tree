@@ -13,7 +13,6 @@ Entity::~Entity() {}
 // combat helper functions
 
 void Entity::attackOpp(Entity opponent) {
-  // call random sort problem generator
   std::string answer;    // will be in format of x,y,z with x, y, and z as integers in one string
   std::list<char> chars(answer.begin(), answer.end());
   std::array<int> answers;
