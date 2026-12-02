@@ -28,7 +28,7 @@ struct SortBattle {
   vector<int> answers;
 
 
-  int genQues() {          // generates a question for battle actions and returns number of correct answers
+  void genQues() {          // generates a question for battle actions and returns number of correct answers
     std::srand(std::time(nullptr));
     int var1;
   
@@ -57,18 +57,6 @@ struct SortBattle {
       count++;
     }
     cout << "]" << endl;
-
-    cout << "Your answer (x,y,z): ";
-
-    for (int i = 0; i < 3; i++) {
-      cin >> var1;
-      answers.push_back(var1);
-    }
-
-    // call answer check function
-    int answersCorrect = checkAnswers();
-
-    return answersCorrect;
  }
 
 
