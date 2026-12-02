@@ -162,6 +162,7 @@ void heapSort(vector<int> array, int size = 10) {
   for (int i = n - 1; i > 0; i--) {
     std::swap(array[0], array[i]);
     heapSortHelper(array, i, 0);
+  }
 }
 
 void heapSortHelper(vector<int> array, int size = 10, int i) {
