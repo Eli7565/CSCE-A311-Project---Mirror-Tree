@@ -13,7 +13,7 @@ Entity::~Entity() {}
 // combat helper functions
 
 void Entity::attackOpp(Entity opponent) {
-  getSortQues();        // generates a random sort struct to use for a question
+  SortBattle var = getSortQues();        // generates a random sort struct to use for a question
   std::string answer;    // will be in format of x,y,z with x, y, and z as integers in one string
   std::list<char> chars(answer.begin(), answer.end());
   std::array<int> answers;
@@ -25,8 +25,7 @@ void Entity::attackOpp(Entity opponent) {
       answers.push_back(int(c) - 48);      // uses ASCII value to convert to original integer
   }
 
-  // call answer check with array answers that returns integer
-  int isCorrect = 2;    // TEMP VARIABLE
+  int isCorrect = checkAnswers(var, answers);
 
   if (isCorrect == 0) 
     dmgMod = 0;
@@ -44,7 +43,7 @@ void Entity::attackOpp(Entity opponent) {
 void Entity::takeDamage(int dmg) {
   int dmgBlock = 0;
   if (isDefending() == true)        // call boolean operation to check if entity is defending (combat function -> Combat.cpp)
-    dmgBlock = defCall(playerRole);    // call int function to find amount of damage blocked (sort funtion -> Sorting.cpp)
+    dmgBlock = defCall(); 
 
   health -= int(dmg - dmgBlock)
 }
@@ -56,7 +55,7 @@ void Entity::heal(int amount) {
 }
 
 int Entity::defCall() {
-  getSortQues();        // generates a random sort struct to use for a question
+  SortBattle var = getSortQues();        // generates a random sort struct to use for a question
   std::string answer;    // will be in format of x,y,z with x, y, and z as integers in one string
   std::list<char> chars(answer.begin(), answer.end());
   std::array<int> answers;
@@ -69,16 +68,18 @@ int Entity::defCall() {
   }
 
   
-  int isCorrect = 2;    // TEMP VARIABLE
+  int isCorrect = checkAnswers(var, answers);
 
   if (isCorrect == 0) 
-    dmgMod = 0;
+    defMod = 0.25;
   else if (isCorrect == 1)
-    dmgMod = 0.5;
+    defMod = 0.5;
   else if (isCorrect == 2)
-    dmgMod = 1;
+    defMod = 0.75;
   else if (isCorrect == 3)
-    dmgMod = 1.25;
+    defMod = 1.0;
+
+  return DEF * defMod;
 }
 
 
