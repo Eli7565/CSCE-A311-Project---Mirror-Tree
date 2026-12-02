@@ -23,9 +23,13 @@ public:
   void setDEF(int newDEF);
   void setHP(int newHP);  
   void setMaxHP(int newMaxHP);
+  void setDefStatus(bool newBoolean);
+  void setRole(bool newRole);
   std::string getName();
   int getATK();
   int getDEF();
   int getHP();
   int getMaxHP();
+  bool getDefStatus();
+  bool getRole();
 };
