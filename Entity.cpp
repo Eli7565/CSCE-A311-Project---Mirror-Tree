@@ -113,5 +113,9 @@ bool Entity::getRole() {
   return playerRole;
 }
 
+void Entity::getStats() {
+  std::cout << "Attack Power: " << ATK << "Defense Power: " << DEF << "Max Health: " << maxHP << endl;
+}
+
 
 
