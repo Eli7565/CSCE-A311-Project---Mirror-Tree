@@ -192,7 +192,8 @@ void heapSortHelper(vector<int> array, int size = 10, int i) {
 }
 
 
-void getSortQues(vector<SortBattle> arr) {      // middle way for sort structs to be randomly chosen for genQues() function
+void getSortQues() {      // middle way for sort structs to be randomly chosen for genQues() function
+  vector<SortBattle> arr = createSortStructs();
   srand(time(nullptr));
   int index = rand() % 6;
   arr[index]->genQues();
@@ -200,7 +201,6 @@ void getSortQues(vector<SortBattle> arr) {      // middle way for sort structs t
 
 
 vector<SortBattle> createSortStructs() {      // initializer function for sorting structs
-  // selection sort
   vector<SortBattle> array;
   array.push_back(SortBattle("Selection"));
   array.push_back(SortBattle("Insertion"));
