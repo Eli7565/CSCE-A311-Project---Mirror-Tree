@@ -27,6 +27,9 @@ struct SortBattle {
   vector<int> indexArray;
   vector<int> answers;
 
+  std::string getSortName() {
+    return sortName;
+  }
 
   void genQues() {          // generates a question for battle actions and returns number of correct answers
     std::srand(std::time(nullptr));
@@ -45,7 +48,7 @@ struct SortBattle {
       }
       indexArray.push_back(var1);
     }
-
+    
     int count = 0;
     cout << "Using " << sortName << ", what are the values at the given indeces?\nIndeces: " << indexArray[0] << ", " << indexArray[1] << ", " << indexArray[2] << endl;
     cout << "Values: [";
@@ -60,32 +63,6 @@ struct SortBattle {
 
     cout << "Your answer (x,y,z): ";
  }
-
-
-  int checkAnswers() {
-    vector<int> ansSheet = qArray;
-    if (sortName == "selection")
-      selectionSort(ansSheet);
-    else if (sortName == "insertion")
-      insertionSort(ansSheet);
-    else if (sortName == "bubble")
-      bubbleSort(ansSheet);
-    else if (sortName == "quick")
-      quickSort(ansSheet);
-    else if (sortName == "shell")
-      shellSort(ansSheet);
-    else
-      heapSort(ansSheet);
-
-    int count = 0;
-    for (int i = 0; i < 3; i++) {
-      if (indexArray[i] == answers[i])
-        count++;
-    }
-
-    return count;
-  }
-
 
   SortBattle(std::string n, int s = 10) : sortName(n), size(s) {}
 };
@@ -194,11 +171,12 @@ void heapSortHelper(vector<int> array, int size = 10, int i) {
 }
 
 
-void getSortQues() {      // middle way for sort structs to be randomly chosen for genQues() function
+SortBattle getSortQues() {      // middle way for sort structs to be randomly chosen for genQues() function
   vector<SortBattle> arr = createSortStructs();
   srand(time(nullptr));
   int index = rand() % 6;
   arr[index]->genQues();
+  return arr[index];
 }
 
 
@@ -215,7 +193,29 @@ vector<SortBattle> createSortStructs() {      // initializer function for sortin
 }
 
 
+int checkAnswers(SortBattle sort, vector<int> answers) {
+  vector<int> ansSheet = sort->qArray;
+  if (sort->sortName == "Selection")
+    selectionSort(ansSheet);
+  else if (sort->sortName == "Insertion")
+    insertionSort(ansSheet);
+  else if (sort->sortName == "Bubble")
+    bubbleSort(ansSheet);
+  else if (sort->sortName == "Quick")
+    quickSort(ansSheet);
+  else if (sort->sortName == "Shell")
+    shellSort(ansSheet);
+  else
+    heapSort(ansSheet);
 
+  int count = 0;
+  for (int i = 0; i < 3; i++) {
+    if (sort->indexArray[i] == answers[i])
+      count++;
+  }
+
+  return count;
+}
 
 
 
