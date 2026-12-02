@@ -32,4 +32,6 @@ public:
   int getMaxHP();
   bool getDefStatus();
   bool getRole();
+
+  void getStats();
 };
