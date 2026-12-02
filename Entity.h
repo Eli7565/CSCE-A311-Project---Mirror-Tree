@@ -9,8 +9,9 @@ private:
   int HP;
   int maxHP;
   bool playerRole;       // stores role integer used to determine whether it's a player or enemy
+  bool isDefending;
 public:
-  Entity(std::string entityName, int attack, int defense, int health, int maxHealth, bool isPlayer = false) : name(entityName), ATK(attack), DEF(defense), HP(health), maxHP(maxHealth), playerRole(isPlayer);
+  Entity(std::string entityName, int attack, int defense, int health, int maxHealth, bool isPlayer = false, bool isDef = false) : name(entityName), ATK(attack), DEF(defense), HP(health), maxHP(maxHealth), playerRole(isPlayer), isDefending(isDef);
   ~Entity();
 // combat specific functions
   void attackOpp(Entity opponent);
