@@ -1,5 +1,5 @@
 // code file for sorting functions
-// selection sort, insertion sort, bubble sort, quicksort, mergesort, shell sort, heap sort
+// selection sort, insertion sort, bubble sort, quicksort, shell sort, heap sort
 // use SortQuiz for events, and SortBattle for fights
 #include <string>
 #include <vector>
@@ -20,12 +20,14 @@ struct SortQuiz {
 };
 
 struct SortBattle {
+  std::string sortName;
+  int size;
   vector<int> qArray;
   vector<int> indexArray;
   vector<int> answers;
   int genQues();        // generates a question for the battle
   int checkAnswers();
-  std::string sortName;
+  SortBattle(std::string n, int s = 10) : sortName(n), size(s) {}
 };
 
 
@@ -33,13 +35,13 @@ int SortBattle::genQues() {          // generates a question for battle actions 
   std::srand(std::time(nullptr));
   int var1;
   
-  for (int i = 0; i < 10; i++) {    // generate and store 10 random numbers between 0 and 9 in qArray
+  for (int i = 0; i < size; i++) {    // generate and store 10 random numbers between 0 and 9 in qArray
     var1 = std::rand() % 10;    
     qArray.push_back(var1);
   }
 
   for (int i = 0; i < 3; i++) {    // generate and store three unique indeces for the question
-    var1 = std::rand() % 10;
+    var1 = std::rand() % size;
     for (int a : indexArray) {
       if (a = var1)
         continue;
@@ -79,10 +81,10 @@ int SortBattle::checkAnswers() {
 
 
 
-// selection sort, insertion sort, bubble sort, quicksort, mergesort, shell sort, heap sort
+// selection sort, insertion sort, bubble sort, quicksort, shell sort, heap sort
 
-void selectionSort(vector<int> array) {
-  for (int i = 0; i < 10; i++) {
+void selectionSort(vector<int> array, int size = 10) {
+  for (int i = 0; i < size; i++) {
     int minIndex = i;
     for (int j = i + 1; j < n; j++) {
       if (array[j] < array[minIndex])
@@ -90,16 +92,96 @@ void selectionSort(vector<int> array) {
     }
     if (minIndex != i)
       std::swap(array[i], array[minIndex];
+  }
 }
 
+void insertionSort(vector<int> array) {
+  int var1;
+  int var2;
+  
+  for (int i = 1; i < n; i++) {
+    var1 = array[i];
+    var2 = i - 1;
+    while (var2 >= 0 && array[var2] > var1) {
+      array[var2 + 1] = array[var2];
+      var2--;
+    }
+    array[var2 + 1] = var1;
+  }
+}
 
+void bubbleSort(vector<int> array, int size = 10) {
+  bool swapped = false;  
+  
+  for (int i = 0; i < size - 1; i++) {
+    swapped = false;
+    for (int j = 0; j < size - i - 1; j++) {
+      if (array[j] > array[j + 1]) {
+        std::swap(array[j], array[j+1]);
+        swapped = true;
+      }
+    }
+    if (!swapped) break;
+  }
+}
 
+void quickSort(vector<int> array, int floor = 0, int ciel = 9) {
+  if (floor < high) {
+    int var = quickSortHelper(array, floor, ciel);
+    quickSort(array, floor, var - 1);
+    quickSort(array, var + 1, ciel);
+  }
+}
 
+int quickSortHelper(vector<int> array, int floor, int ceil) {
+  int pivot = array[ceil];
+  int i = floor - 1;
+  for (int j = floor; j < ceil; j++) {
+    if (array[j] < pivot) {
+      i++;
+      std::swap(array[i], array[j]);
+    }
+  }
+  std::swap(array[i + 1], array[ciel]);
+  return i + 1;
+}
 
+void shellSort(vector<int> array, int size = 10) {
+  for (int i = size / 2; i > 0; i /= 2) {
+    for (int j = i; i < n; i++) {
+      int temp = array[j];
+      int k;
+      for (k = j; k >= i && array[k - i] > temp; k -= i)
+        array[k] = array[j - i];
+      array[k] = temp;
+    }
+  }
+}
 
+void heapSort(vector<int> array, int size = 10) {
+  for (int i = size / 2 - 1; i >= 0; i--)
+    heapSortHelper(array, size, i);
 
+  for (int i = n - 1; i > 0; i--) {
+    std::swap(array[0], array[i]);
+    heapSortHelper(array, i, 0);
+}
 
+void heapSortHelper(vector<int> array, int size = 10, int i) {
+  int largest = i;
+  int l = 2 * i + 1;
+  int r = 2 * i + 2;
 
+  if (l < size && array[l] > array[largest])
+    largest = l;
+  if (r < size && array[r] > array[largest])
+    largest = r;
+
+  if (largest != i) {
+    std::swap(array[i], array[largest]);
+    heapSortHelper(array, size, largest);
+  }
+}
 
 
 
