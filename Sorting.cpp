@@ -32,7 +32,7 @@ struct SortBattle {
   }
 
   void genQues() {          // generates a question for battle actions and returns number of correct answers
-    std::srand(std::time(nullptr));
+    srand(std::time(nullptr));
     int var1;
   
     for (int i = 0; i < size; i++) {    // generate and store 10 random numbers between 0 and 9 in qArray
@@ -43,7 +43,7 @@ struct SortBattle {
     for (int i = 0; i < 3; i++) {    // generate and store three unique indeces for the question
       var1 = std::rand() % size;
       for (int a : indexArray) {
-        if (a = var1)
+        if (a == var1)
           continue;
       }
       indexArray.push_back(var1);
@@ -72,20 +72,20 @@ struct SortBattle {
 void selectionSort(vector<int> array, int size = 10) {
   for (int i = 0; i < size; i++) {
     int minIndex = i;
-    for (int j = i + 1; j < n; j++) {
+    for (int j = i + 1; j < size; j++) {
       if (array[j] < array[minIndex])
         minIndex = j;
     }
     if (minIndex != i)
-      std::swap(array[i], array[minIndex];
+      std::swap(array[i], array[minIndex]);
   }
 }
 
-void insertionSort(vector<int> array) {
+void insertionSort(vector<int> array, int size = 10) {
   int var1;
   int var2;
   
-  for (int i = 1; i < n; i++) {
+  for (int i = 1; i < size; i++) {
     var1 = array[i];
     var2 = i - 1;
     while (var2 >= 0 && array[var2] > var1) {
@@ -111,8 +111,8 @@ void bubbleSort(vector<int> array, int size = 10) {
   }
 }
 
-void quickSort(vector<int> array, int floor = 0, int ciel = 9) {
-  if (floor < high) {
+void quickSort(vector<int> array, int floor = 0, int ceil = 9) {
+  if (floor < ceil) {
     int var = quickSortHelper(array, floor, ciel);
     quickSort(array, floor, var - 1);
     quickSort(array, var + 1, ciel);
@@ -128,17 +128,17 @@ int quickSortHelper(vector<int> array, int floor, int ceil) {
       std::swap(array[i], array[j]);
     }
   }
-  std::swap(array[i + 1], array[ciel]);
+  std::swap(array[i + 1], array[ceil]);
   return i + 1;
 }
 
 void shellSort(vector<int> array, int size = 10) {
   for (int i = size / 2; i > 0; i /= 2) {
-    for (int j = i; i < n; i++) {
+    for (int j = i; i < size; j++) {
       int temp = array[j];
       int k;
       for (k = j; k >= i && array[k - i] > temp; k -= i)
-        array[k] = array[j - i];
+        array[k] = array[k - i];
       array[k] = temp;
     }
   }
@@ -148,7 +148,7 @@ void heapSort(vector<int> array, int size = 10) {
   for (int i = size / 2 - 1; i >= 0; i--)
     heapSortHelper(array, size, i);
 
-  for (int i = n - 1; i > 0; i--) {
+  for (int i = size - 1; i > 0; i--) {
     std::swap(array[0], array[i]);
     heapSortHelper(array, i, 0);
   }
@@ -175,7 +175,7 @@ SortBattle getSortQues() {      // middle way for sort structs to be randomly ch
   vector<SortBattle> arr = createSortStructs();
   srand(time(nullptr));
   int index = rand() % 6;
-  arr[index]->genQues();
+  arr[index].genQues();
   return arr[index];
 }
 
@@ -194,23 +194,23 @@ vector<SortBattle> createSortStructs() {      // initializer function for sortin
 
 
 int checkAnswers(SortBattle sort, vector<int> answers) {
-  vector<int> ansSheet = sort->qArray;
-  if (sort->sortName == "Selection")
+  vector<int> ansSheet = sort.qArray;
+  if (sort.sortName == "Selection")
     selectionSort(ansSheet);
-  else if (sort->sortName == "Insertion")
+  else if (sort.sortName == "Insertion")
     insertionSort(ansSheet);
-  else if (sort->sortName == "Bubble")
+  else if (sort.sortName == "Bubble")
     bubbleSort(ansSheet);
-  else if (sort->sortName == "Quick")
+  else if (sort.sortName == "Quick")
     quickSort(ansSheet);
-  else if (sort->sortName == "Shell")
+  else if (sort.sortName == "Shell")
     shellSort(ansSheet);
   else
     heapSort(ansSheet);
 
   int count = 0;
   for (int i = 0; i < 3; i++) {
-    if (sort->indexArray[i] == answers[i])
+    if (sort.indexArray[i] == answers[i])
       count++;
   }
 
