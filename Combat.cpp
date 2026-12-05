@@ -1,8 +1,7 @@
 // Combat code file
 // Turn-based, and to attack or defend, you have to answer a question on sorting
-#include "Sorting.cpp"
+#include "Sorting.h"
 #include "Combat.h"
-#include "Entity.h"
 using namespace std;
 
 void runBattle(Entity* Player, Entity* Enemy) {
