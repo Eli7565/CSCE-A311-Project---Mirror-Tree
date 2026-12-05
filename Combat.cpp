@@ -26,7 +26,7 @@ void runBattle(Entity* Player, Entity* Enemy) {
     else if (turnDef == 1)
       Player->attackOpp(Enemy);
     else
-      Player->heal(Player->getDEF() * 0.25);
+      Player->heal(int(Player->getDEF() * 0.25));
 
     if (Enemy->getHP() <= 0) {
       cout << "The enemy is dead!\n";
@@ -34,7 +34,7 @@ void runBattle(Entity* Player, Entity* Enemy) {
     }
     
     if (a == 0) 
-      Enemy->heal(Enemy->getDEF() * 0.15);      // enemies can only heal 15% of their def stat to keep from infinite battles
+      Enemy->heal(int(Enemy->getDEF() * 0.15));      // enemies can only heal 15% of their def stat to keep from infinite battles
     else
       Enemy->attackOpp(Player);
 
