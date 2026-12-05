@@ -69,7 +69,7 @@ struct SortBattle {
 
 // selection sort, insertion sort, bubble sort, quicksort, shell sort, heap sort
 
-void selectionSort(vector<int> array, int size = 10) {
+void selectionSort(vector<int>& array, int size = 10) {
   for (int i = 0; i < size; i++) {
     int minIndex = i;
     for (int j = i + 1; j < size; j++) {
@@ -81,7 +81,7 @@ void selectionSort(vector<int> array, int size = 10) {
   }
 }
 
-void insertionSort(vector<int> array, int size = 10) {
+void insertionSort(vector<int>& array, int size = 10) {
   int var1;
   int var2;
   
@@ -96,7 +96,7 @@ void insertionSort(vector<int> array, int size = 10) {
   }
 }
 
-void bubbleSort(vector<int> array, int size = 10) {
+void bubbleSort(vector<int>& array, int size = 10) {
   bool swapped = false;  
   
   for (int i = 0; i < size - 1; i++) {
@@ -111,7 +111,7 @@ void bubbleSort(vector<int> array, int size = 10) {
   }
 }
 
-void quickSort(vector<int> array, int floor = 0, int ceil = 9) {
+void quickSort(vector<int>& array, int floor = 0, int ceil = 9) {
   if (floor < ceil) {
     int var = quickSortHelper(array, floor, ciel);
     quickSort(array, floor, var - 1);
@@ -119,7 +119,7 @@ void quickSort(vector<int> array, int floor = 0, int ceil = 9) {
   }
 }
 
-int quickSortHelper(vector<int> array, int floor, int ceil) {
+int quickSortHelper(vector<int>& array, int floor, int ceil) {
   int pivot = array[ceil];
   int i = floor - 1;
   for (int j = floor; j < ceil; j++) {
@@ -132,7 +132,7 @@ int quickSortHelper(vector<int> array, int floor, int ceil) {
   return i + 1;
 }
 
-void shellSort(vector<int> array, int size = 10) {
+void shellSort(vector<int>& array, int size = 10) {
   for (int i = size / 2; i > 0; i /= 2) {
     for (int j = i; i < size; j++) {
       int temp = array[j];
@@ -144,7 +144,7 @@ void shellSort(vector<int> array, int size = 10) {
   }
 }
 
-void heapSort(vector<int> array, int size = 10) {
+void heapSort(vector<int>& array, int size = 10) {
   for (int i = size / 2 - 1; i >= 0; i--)
     heapSortHelper(array, size, i);
 
@@ -154,7 +154,7 @@ void heapSort(vector<int> array, int size = 10) {
   }
 }
 
-void heapSortHelper(vector<int> array, int size = 10, int i) {
+void heapSortHelper(vector<int>& array, int size = 10, int i) {
   int largest = i;
   int l = 2 * i + 1;
   int r = 2 * i + 2;
@@ -210,7 +210,7 @@ int checkAnswers(SortBattle sort, vector<int> answers) {
 
   int count = 0;
   for (int i = 0; i < 3; i++) {
-    if (sort.indexArray[i] == answers[i])
+    if (ansSheet[sort.indexArray[i]] == answers[i])
       count++;
   }
 
