@@ -8,64 +8,42 @@
 #include <ctime>
 #include <iostream>
 #include <algorithm>
+#include "Sorting.h"
 
-
-struct SortQuiz {
-  std::string q1;
-  std::string q2;
-  std::string q3;
-  int answer1;
-  int answer2;
-  int answer3;
-  SortQuiz(std::string qu1, std::string qu2, std::string qu3, int a1, int a2, int a3) : q1(qu1), q2(qu2), q3(qu3), answer1(a1), answer2(a2), answer3(a3) {}
-};
-
-struct SortBattle {
-  std::string sortName;
-  int size;
-  vector<int> qArray;
-  vector<int> indexArray;
-  vector<int> answers;
-
-  std::string getSortName() {
-    return sortName;
+void SortBattle::genQues() {          // generates a question for battle actions and returns number of correct answers
+  srand(std::time(nullptr));
+  int var1;
+  
+  for (int i = 0; i < size; i++) {    // generate and store 10 random numbers between 0 and 9 in qArray
+    var1 = std::rand() % 10;    
+    qArray.push_back(var1);
   }
 
-  void genQues() {          // generates a question for battle actions and returns number of correct answers
-    srand(std::time(nullptr));
-    int var1;
-  
-    for (int i = 0; i < size; i++) {    // generate and store 10 random numbers between 0 and 9 in qArray
-      var1 = std::rand() % 10;    
-      qArray.push_back(var1);
+  for (int i = 0; i < 3; i++) {    // generate and store three unique indeces for the question
+    var1 = std::rand() % size;
+    for (int a : indexArray) {
+      if (a == var1)
+        continue;
     }
-
-    for (int i = 0; i < 3; i++) {    // generate and store three unique indeces for the question
-      var1 = std::rand() % size;
-      for (int a : indexArray) {
-        if (a == var1)
-          continue;
-      }
-      indexArray.push_back(var1);
-    }
+    indexArray.push_back(var1);
+  }
     
-    int count = 0;
-    cout << "Using " << sortName << ", what are the values at the given indeces?\nIndeces: " << indexArray[0] << ", " << indexArray[1] << ", " << indexArray[2] << endl;
-    cout << "Values: [";
-    for (int b : qArray) {
-      if (count == 9)
-        cout << b << endl;
-      else
-        cout << b << ", ";
-      count++;
-    }
-    cout << "]" << endl;
+  int count = 0;
+  cout << "Using " << sortName << ", what are the values at the given indeces?\nIndeces: " << indexArray[0] << ", " << indexArray[1] << ", " << indexArray[2] << endl;
+  cout << "Values: [";
+  for (int b : qArray) {
+    if (count == 9)
+      cout << b << endl;
+    else
+      cout << b << ", ";
+    count++;
+  }
+  cout << "]" << endl;
 
-    cout << "Your answer (x,y,z): ";
- }
+  cout << "Your answer (x,y,z): ";
+}
 
-  SortBattle(std::string n, int s = 10) : sortName(n), size(s) {}
-};
+SortBattle::SortBattle(std::string n, int s = 10) : sortName(n), size(s) {}
 
 // selection sort, insertion sort, bubble sort, quicksort, shell sort, heap sort
 
