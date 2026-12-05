@@ -61,21 +61,33 @@ void runEvent(Event e) {
   for (int i = 0; i < 3; i++)
     std::cout << e.indices[i];
 
-  std::cout << "Your answer (x,y,z): ";
+  std::cout << "\nYour answer (x,y,z): ";
 
   std::string answer;
   cin >> answer;
 
   vector<char> ans(answer);
-
-  int ptr = 0;
+  vector<int> vec;
+  int temp = 0;
 
   for (char chr : ans) {
-    ptr += 1;
-    if (!(chr > 47 && chr <= 57))
-      
+    if (!(chr > 47 && chr <= 57)) {   // if not an int, remove and add temp to vec array
+      ans.erase(ans.begin() + ptr);
+      vec.push_back(temp);
+      temp = 0;
+    }
+    else if (chr > 47 && chr <= 57) {  // if an int, add to temp (multiply by ten to the prior int to accomidate for larger numbers)
+      temp *= 10;                      // ex. 1st int = 2, second int = 3, so 23 should be stored in vec. 2 * 10 + 3
+      temp += ans;
+    }
   }
-  
+
+  if (vec == e.answer)
+    std::cout << "Congratulations, you got it correct! You have gained a " << e.statType << " boost equal to " << e. statBoost << "!\n";
+  else {
+    std::cout << "Sadly, your answer was not correct. Your opponent doesn't seem too happy...\n";
+    
+  }
 }
 
 
