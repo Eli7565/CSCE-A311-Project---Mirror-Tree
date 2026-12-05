@@ -12,7 +12,7 @@ Entity::~Entity() {}
 
 // combat helper functions
 
-void Entity::attackOpp(Entity opponent) {
+void Entity::attackOpp(Entity& opponent) {
   SortBattle var = getSortQues();        // generates a random sort struct to use for a question
   std::string answer;    // will be in format of x,y,z with x, y, and z as integers in one string
   std::vector<int> answers;
