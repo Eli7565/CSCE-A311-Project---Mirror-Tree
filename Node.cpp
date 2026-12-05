@@ -43,7 +43,7 @@ void Node::setRight(Node* newRight) {
 }
 
 void Node::setEvent(int newEvent) {
-  eventId = newEvent;
+  eventID = newEvent;
 }
 
 void Node::setDiff(int newDiff) {
