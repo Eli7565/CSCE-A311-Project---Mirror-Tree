@@ -20,18 +20,28 @@ void runBattle(Entity* Player, Entity* Enemy) {
       a = 1;
     }
 
-    turnDef = playerMenu(Player);
+    turnDef = playerMenu(Player);    // player's turn starts
     if (turnDef == 0) 
       Player->setDefStatus(true);
     else if (turnDef == 1)
       Player->attackOpp(Enemy);
     else
       Player->heal(Player->getDEF() * 0.25);
+
+    if (Enemy->getHP() <= 0) {
+      cout << "The enemy is dead!\n";
+      break;
+    }
     
     if (a == 0) 
       Enemy->heal(Enemy->getDEF() * 0.15);      // enemies can only heal 15% of their def stat to keep from infinite battles
     else
       Enemy->attackOpp(Player);
+
+    if (Player->getHP() <= 0) {
+      cout << "You have died.\n";
+      break;
+    }
 
     Player->setDefStatus(false);      // ends player's dmg block before new turn
   
