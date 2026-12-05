@@ -4,39 +4,40 @@
 #include "Entity.h"
 using namespace std;
 
-void runBattle(Entity Player, Entity Enemy) {
+void runBattle(Entity* Player, Entity* Enemy) {
   srand(time(nullptr));
   int turnDef;
   while (Player->getHP() != 0 || Enemy->getHP() != 0) {
     cout << "Your Remaining Health: " << Player->getHP() << "\nEnemy's Remaining Health: " << Enemy->getHP() << endl;          // display player and enemy health each turn
     turnDef = rand() % 2;
+    int a = 0;
     if (turnDef == 0) {
       cout << "The enemy intends to heal." << endl;
-      int a = 0;
+      a = 0;
     }
     else {
       cout << "The enemy intends to attack." << endl;
-      int a = 1
+      a = 1;
     }
 
     turnDef = playerMenu(Player);
     if (turnDef == 0) 
       Player->setDefStatus(true);
     else if (turnDef == 1)
-      Player.attackOpp(Enemy);
+      Player->attackOpp(Enemy);
     else
-      Player.heal(Player->getDEF() * 0.25);
+      Player->heal(Player->getDEF() * 0.25);
     
     if (a == 0) 
-      Enemy.heal(Enemy->getDEF() * 0.15);      // enemies can only heal 15% of their def stat to keep from infinite battles
+      Enemy->heal(Enemy->getDEF() * 0.15);      // enemies can only heal 15% of their def stat to keep from infinite battles
     else
-      Enemy.attackOpp(Player);
+      Enemy->attackOpp(Player);
 
     Player->setDefStatus(false);      // ends player's dmg block before new turn
   
 }
 
-int playerMenu(Player) {
+int playerMenu(Entity* Player) {
   while (Player) {
     cout << "Actions:\n1. Defend\n2. Attack\n3. Heal\n4. See Stats\n";
     int action;
