@@ -49,14 +49,27 @@ void GameTree::clearPath(int nodeID) {    // deletes node and all child nodes
   if (root == nullptr)
     return;
 
+  Node* parent = root;
+  int var = 0;
   Node* temp = root;
 
   while(temp) {
-    if (nodeID < temp->getNodeID())
+    if (nodeID < temp->getNodeID()) {
+      parent = temp;
+      var = 0;
       temp = temp->getLeft();
-    else if (nodeID > temp->getNodeID())
+    }
+    else if (nodeID > temp->getNodeID()) {
+      parent = temp;
+      var = 1;
       temp = temp->getRight();
+    }
     else {
+      if (var == 0)
+        parent->setLeft(nullptr);
+      else
+        parent->setRight(nullptr);
+      
       delete temp;          // will call deconstructor for node and remove all child nodes
       return;
     }
