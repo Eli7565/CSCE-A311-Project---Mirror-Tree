@@ -84,10 +84,8 @@ void runEvent(Event e) {
 
   if (vec == e.answer)
     std::cout << "Congratulations, you got it correct! You have gained a " << e.statType << " boost equal to " << e. statBoost << "!\n";
-  else {
-    std::cout << "Sadly, your answer was not correct. Your opponent doesn't seem too happy...\n";
-    
-  }
+  else 
+    std::cout << "Sadly, your answer was not correct. Better luck next time!\n\n";
 }
 
 
