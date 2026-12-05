@@ -3,7 +3,7 @@
 #include "Sorting.cpp"
 #include <string>
 #include <list> 
-#include <array>
+#include <vector>
 #include <iostream>
 
 Entity::Entity(std::string entityName, int attack, int defense, int health, int maxHealth, bool isPlayer = false, bool isDef = false) : name(entityName), ATK(attack), DEF(defense), HP(health), maxHP(maxHealth), playerRole(isPlayer), isDefending(isDef) {}
@@ -15,10 +15,11 @@ Entity::~Entity() {}
 void Entity::attackOpp(Entity opponent) {
   SortBattle var = getSortQues();        // generates a random sort struct to use for a question
   std::string answer;    // will be in format of x,y,z with x, y, and z as integers in one string
-  std::list<char> chars(answer.begin(), answer.end());
-  std::array<int> answers;
+  std::vector<int> answers;
   float dmgMod = 0;    // stores the modification for damage
   cin >> answer;
+
+  std::list<char> chars(answer.begin(), answer.end());
 
   for (char c : chars) {
     if (int(c) > 47 && int(c) <= 57) 
@@ -45,7 +46,7 @@ void Entity::takeDamage(int dmg) {
   if (isDefending == true)        // call boolean operation to check if entity is defending (combat function -> Combat.cpp)
     dmgBlock = defCall(); 
 
-  health -= int(dmg - dmgBlock)
+  HP -= int(dmg - dmgBlock);
 }
 
 void Entity::heal(int amount) {
@@ -102,7 +103,7 @@ void Entity::setHP(int newHP) {
 }
 
 void Entity::setMaxHP(int newMaxHP) {
-  maxHP = newMaxHp;
+  maxHP = newMaxHP;
 }
 
 void Entity::setDefStatus(bool newBoolean) {
