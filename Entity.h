@@ -11,10 +11,10 @@ private:
   bool playerRole;       // stores role integer used to determine whether it's a player or enemy
   bool isDefending;
 public:
-  Entity(std::string entityName, int attack, int defense, int health, int maxHealth, bool isPlayer = false, bool isDef = false) : name(entityName), ATK(attack), DEF(defense), HP(health), maxHP(maxHealth), playerRole(isPlayer), isDefending(isDef);
+  Entity(std::string entityName, int attack, int defense, int health, int maxHealth, bool isPlayer = false, bool isDef = false);
   ~Entity();
 // combat specific functions
-  void attackOpp(Entity opponent);
+  void attackOpp(Entity& opponent);
   void takeDamage(int dmg);
   void heal(int amount);
 // basic functionality class operations
