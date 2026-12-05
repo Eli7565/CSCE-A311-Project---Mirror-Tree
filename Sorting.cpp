@@ -1,12 +1,9 @@
 // code file for sorting functions
 // selection sort, insertion sort, bubble sort, quicksort, shell sort, heap sort
 // use SortQuiz for events, and SortBattle for fights
-#include <string>
-#include <vector>
 #include <random>
 #include <cstdlib>
 #include <ctime>
-#include <iostream>
 #include <algorithm>
 #include "Sorting.h"
 
