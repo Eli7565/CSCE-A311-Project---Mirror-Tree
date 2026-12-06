@@ -1,6 +1,6 @@
 // Entity class code file
 #include "Entity.h"
-#include "Sorting.cpp"
+#include "Sorting.h"
 #include <string>
 #include <list> 
 #include <vector>
