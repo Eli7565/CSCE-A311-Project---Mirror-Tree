@@ -91,24 +91,24 @@ void bubbleSort(vector<int>& array, int size = 10) {
   }
 }
 
-void quickSort(vector<int>& array, int floor = 0, int ceil = 9) {
-  if (floor < ceil) {
-    int var = quickSortHelper(array, floor, ceil);
-    quickSort(array, floor, var - 1);
-    quickSort(array, var + 1, ceil);
+void quickSort(vector<int>& array, int flr = 0, int cl = 9) {
+  if (flr < cl) {
+    int var = quickSortHelper(array, flr, cl);
+    quickSort(array, flr, var - 1);
+    quickSort(array, var + 1, cl);
   }
 }
 
-int quickSortHelper(vector<int>& array, int floor, int ceil) {
-  int pivot = array[ceil];
-  int i = floor - 1;
-  for (int j = floor; j < ceil; j++) {
+int quickSortHelper(vector<int>& array, int flr, int cl) {
+  int pivot = array[cl];
+  int i = flr - 1;
+  for (int j = flr; j < cl; j++) {
     if (array[j] < pivot) {
       i++;
       std::swap(array[i], array[j]);
     }
   }
-  std::swap(array[i + 1], array[ceil]);
+  std::swap(array[i + 1], array[cl]);
   return i + 1;
 }
 
