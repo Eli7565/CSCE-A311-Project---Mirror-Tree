@@ -53,7 +53,7 @@ Node* generateTree(int floor, int ceil) {
   return node;
 }
 
-void travel(Node* plRoot, Entity player, Node* mirRoot, Entity mirror) {
+void travel(Node* plRoot, Entity& player, Node* mirRoot, Entity& mirror) {
   runEvent(plRoot->getEvent(), player);
   runMirEvent(mirRoot->getEvent(), mirror);
   
