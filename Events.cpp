@@ -7,7 +7,7 @@
 #include "Entity.h"
 
 
-vector<Event> generateEvents() {
+vector<Event> generateEvents() {      // Generates and defines all events used throughout the game
   // Bubble Sort event
   std::string eventLore = "You find an old, worn shelter with wilted flowers laying on a table. Upon closer inspection, there seem to be numbers engraved in the table under their wilted stems.";
   Event e1 = Event(eventLore, {4, 6, 2, 8, 6, 9}, {1, 3, 4}, {2, 6, 8}, 2, "Bubble Sort", "Max HP", 5, 6, 0);
@@ -35,7 +35,7 @@ vector<Event> generateEvents() {
   return {e1, e2, e3, e4, e5, e6};
 }
 
-void runEvent(int ID, Entity& player) {
+void runEvent(int ID, Entity& player) {        // used to run the events for player entities (allows for player stats to be boosted by event rewards)
   Event e;
   vector<Event> events = generateEvents();
   for (Event a : events) {
@@ -91,7 +91,7 @@ void runEvent(int ID, Entity& player) {
     std::cout << "Sadly, your answer was not correct. Better luck next time!\n\n";
 }
 
-void runMirEvent(int ID, Entity& mirror) {
+void runMirEvent(int ID, Entity& mirror) {        // runs events for enemy entity, although it doesn't run dialog, only provides the stat boost.
   Event e;
   vector<Event> events = generateEvents();
   for (Event a : events) {
