@@ -18,6 +18,6 @@ struct Event {
 };
 
 vector<Event> generateEvents();
-void runEvent(int ID);
+void runEvent(int ID, Entity player);
 
 #endif
