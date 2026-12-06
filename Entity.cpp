@@ -58,10 +58,11 @@ void Entity::heal(int amount) {
 int Entity::defCall() {
   SortBattle var = getSortQues();        // generates a random sort struct to use for a question
   std::string answer;    // will be in format of x,y,z with x, y, and z as integers in one string
-  std::list<char> chars(answer.begin(), answer.end());
   std::vector<int> answers;
   float defMod;    // stores the modification for defense
   cin >> answer;
+
+  std::list<char> chars(answer.begin(), answer.end());
 
   for (char c : chars) {
     if (int(c) > 47 && int(c) <= 57) 
