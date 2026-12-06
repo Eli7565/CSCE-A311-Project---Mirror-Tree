@@ -46,7 +46,10 @@ void Entity::takeDamage(int dmg) {
   if (isDefending == true)        // call boolean operation to check if entity is defending (combat function -> Combat.cpp)
     dmgBlock = defCall(); 
 
-  HP -= int(dmg - dmgBlock);
+  if (dmgBlock >= dmg)
+    return;
+  else
+    HP -= int(dmg - dmgBlock);
 }
 
 void Entity::heal(int amount) {
