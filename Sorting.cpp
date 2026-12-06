@@ -17,11 +17,17 @@ void SortBattle::genQues() {          // generates a question for battle actions
 
   for (int i = 0; i < 3; i++) {    // generate and store three unique indeces for the question
     var1 = std::rand() % size;
+    bool pass = false;
     for (int a : indexArray) {
-      if (a == var1)
+      if (a == var1) {
+        pass = true;
         continue;
+      }
     }
-    indexArray.push_back(var1);
+    if (pass)
+      continue;
+    else
+      indexArray.push_back(var1);
   }
     
   int count = 0;
