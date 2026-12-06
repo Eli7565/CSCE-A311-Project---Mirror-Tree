@@ -4,7 +4,7 @@
 #include "Combat.h"
 using namespace std;
 
-void runBattle(Entity* Player, Entity* Enemy) {
+int runBattle(Entity* Player, Entity* Enemy) {
   int turnDef;
   while (Player->getHP() != 0 || Enemy->getHP() != 0) {
     cout << "Your Remaining Health: " << Player->getHP() << "\nEnemy's Remaining Health: " << Enemy->getHP() << endl;          // display player and enemy health each turn
@@ -29,7 +29,7 @@ void runBattle(Entity* Player, Entity* Enemy) {
 
     if (Enemy->getHP() <= 0) {
       cout << "The enemy is dead!\n";
-      break;
+      return 1;
     }
     
     if (a == 0) 
@@ -39,11 +39,13 @@ void runBattle(Entity* Player, Entity* Enemy) {
 
     if (Player->getHP() <= 0) {
       cout << "You have died.\n";
-      break;
+      return 0;
     }
 
     Player->setDefStatus(false);      // ends player's dmg block before new turn
   
+  }
+  return 2;
 }
 
 int playerMenu(Entity* Player) {
