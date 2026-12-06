@@ -5,7 +5,6 @@
 using namespace std;
 
 void runBattle(Entity* Player, Entity* Enemy) {
-  srand(time(nullptr));
   int turnDef;
   while (Player->getHP() != 0 || Enemy->getHP() != 0) {
     cout << "Your Remaining Health: " << Player->getHP() << "\nEnemy's Remaining Health: " << Enemy->getHP() << endl;          // display player and enemy health each turn
