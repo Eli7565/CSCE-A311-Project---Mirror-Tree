@@ -48,8 +48,8 @@ int runBattle(Entity* Player, Entity* Enemy) {
   return 2;
 }
 
-int playerMenu(Entity& Player) {
-  while (Player) {
+int playerMenu(Entity* Player) {
+  while (true) {
     cout << "Actions:\n1. Defend\n2. Attack\n3. Heal\n4. See Stats\n";
     int action;
     cin >> action;
