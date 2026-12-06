@@ -4,6 +4,7 @@
 #include <vector>
 #include <iostream>
 #include "Events.h"
+#include "Entity.h"
 
 
 vector<Event> generateEvents() {
@@ -34,7 +35,7 @@ vector<Event> generateEvents() {
   return {e1, e2, e3, e4, e5, e6};
 }
 
-void runEvent(int ID) {
+void runEvent(int ID, Entity player) {
   vector<Event> events = generateEvents();
   for (Event a : events) {
     if (a.eventID == ID)
@@ -76,8 +77,15 @@ void runEvent(int ID) {
     ptr += 1;
   }
 
-  if (vec == e.answer)
-    std::cout << "Congratulations, you got it correct! You have gained a " << e.statType << " boost equal to " << e. statBoost << "!\n";
+  if (vec == e.answer) {
+    std::cout << "Congratulations, you got it correct! You have gained a " << e.statType << " boost equal to " << e.statBoost << "!\n";
+    if (e.statType == "MaxHP")
+      player->setMaxHP(player->getMaxHP() + e.statBoost);
+    else if (e.statType == "DEF")
+      player->setDEF(player->getDEF() + e.statBoost);
+    else
+      player->setATK(player->getATK() + e.statBoost);
+  }
   else 
     std::cout << "Sadly, your answer was not correct. Better luck next time!\n\n";
 }
