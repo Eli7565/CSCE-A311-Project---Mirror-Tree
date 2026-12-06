@@ -48,8 +48,8 @@ Node* generateTree(int floor, int ceil) {
   int middle = (floor + ceil) / 2;
   Node* node = new Node(val, middle);
 
-  node->setLeft(generateTree(floor, middle - 1);
-  node->setRight(generateTree(middle + 1, ceil);
+  node->setLeft(generateTree(floor, middle - 1));
+  node->setRight(generateTree(middle + 1, ceil));
   return node;
 }
 
