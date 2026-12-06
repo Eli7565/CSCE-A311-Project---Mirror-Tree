@@ -37,7 +37,7 @@ int main() {
 }
 
 
-Node* generateTree(int floor, int ceil) {
+Node* generateTree(int floor, int ceil) {    // Generates the map of the game
   int val = rand() % 6;
   
   if (floor > ceil) 
@@ -53,7 +53,7 @@ Node* generateTree(int floor, int ceil) {
   return node;
 }
 
-void travel(Node* plRoot, Entity& player, Node* mirRoot, Entity& mirror, bool isAgain = false) {
+void travel(Node* plRoot, Entity& player, Node* mirRoot, Entity& mirror, bool isAgain = false) {      // Runs the game's travel system, which allows players to move from one node to the next
   if (!isAgain) {
     runEvent(plRoot->getEvent(), player);
     runMirEvent(mirRoot->getEvent(), mirror);
