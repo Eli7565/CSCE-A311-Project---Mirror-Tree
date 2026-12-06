@@ -16,9 +16,9 @@ Node* GameTree::getRoot() {
 }
 
 
-void GameTree::add(int eventID, int comDiff, int nodeID) {      // add a node (using nodeID as a binary search term to decide position)
+void GameTree::add(int eventID, int nodeID) {      // add a node (using nodeID as a binary search term to decide position)
   if (root == nullptr) {
-    root = new Node(eventID, comDiff, nodeID);
+    root = new Node(eventID, nodeID);
     return;
   }
 
@@ -27,7 +27,7 @@ void GameTree::add(int eventID, int comDiff, int nodeID) {      // add a node (u
   while(temp) {
     if (nodeID < temp->getNodeID()) {
       if (temp->getLeft() == nullptr) {
-        temp->setLeft(new Node(eventID, comDiff, nodeID));
+        temp->setLeft(new Node(eventID, nodeID));
         return;
       }
       else
@@ -35,7 +35,7 @@ void GameTree::add(int eventID, int comDiff, int nodeID) {      // add a node (u
     }
     else if (nodeID >= temp->getNodeID()) {
       if (temp->getRight() == nullptr) {
-        temp->setRight(new Node(eventID, comDiff, nodeID));
+        temp->setRight(new Node(eventID, nodeID));
         return;
       }
       else
