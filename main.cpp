@@ -26,7 +26,7 @@ int main() {
 
   cout << "You enter battle with the person who rises from the water!\n";
 
-  int victor = runBattle(Player, Mirror);
+  int victor = runBattle(&Player, &Mirror);
 
   if (victor == 1)
     cout << "Congratulations on your victory! Make sure to leave a like and a good review, and we hope you enjoyed Mirror Tree!\n\n";    // these are satire
@@ -61,7 +61,6 @@ void travel(Node* plRoot, Entity& player, Node* mirRoot, Entity& mirror, bool is
   
   if (!plRoot->getLeft() && !plRoot->getRight()) {
     cout << "Your reflection in the water begins to stir...\n";
-    break;
   }
 
   cout << "Would you like to go left or right? (left = 0, right = 1): ";
