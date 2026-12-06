@@ -22,6 +22,7 @@ int main() {
   Entity Player = Entity(name, 5, 5, 20, 20, true, false);    // create player
   Entity Mirror = Entity("Mirror", 5, 5, 20, 20, false, false);    // create mirror
 
+  travel(
   
   
   return 0;
@@ -46,6 +47,7 @@ Node* generateTree(int floor, int ceil) {
 
 void travel(Node* root) {
   runEvent(root->getEvent());
+  
   while (true) {
     if (!root->getLeft() && !root->getRight()) {
       cout << "Your reflection in the water begins to stir...\n";
@@ -57,7 +59,13 @@ void travel(Node* root) {
     cin >> ans;
 
     if (ans == 0) {
-      root = root->getLeft();
+      travel(root->getLeft());
+    }
+    else if (ans == 1)
+      travel(root->getRight());
+    else {
+      cout << "Invalid input. Please try again.\n";
+      continue;
     }
     
   }
