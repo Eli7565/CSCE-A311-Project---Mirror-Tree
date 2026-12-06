@@ -34,7 +34,13 @@ vector<Event> generateEvents() {
   return {e1, e2, e3, e4, e5, e6};
 }
 
-void runEvent(Event e) {
+void runEvent(int ID) {
+  vector<Event> events = generateEvents();
+  for (Event a : events) {
+    if (a.eventID == ID)
+      e = a;
+  }
+  
   std::cout << e.dialog << endl;
 
   std::cout << "This is the problem array: ";
