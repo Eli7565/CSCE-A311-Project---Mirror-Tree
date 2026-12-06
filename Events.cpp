@@ -38,10 +38,11 @@ vector<Event> generateEvents() {
 void runEvent(int ID, Entity player) {
   vector<Event> events = generateEvents();
   for (Event a : events) {
-    if (a.eventID == ID)
-      e = a;
+    if (a.eventID == ID) {
+      Event e = a;
+      break;
+    }
   }
-  
   std::cout << e.dialog << endl;
 
   std::cout << "This is the problem array: ";
@@ -93,8 +94,11 @@ void runEvent(int ID, Entity player) {
 void runMirEvent(int ID, Entity mirror) {
   vector<Event> events = generateEvents();
   for (Event a : events) {
-    if (a.eventID == ID)
-      e = a;
+    if (a.eventID == ID) {
+      Event e = a;
+      break;
+    }
+    
   }
 
   if (e.statType == "MaxHP")
