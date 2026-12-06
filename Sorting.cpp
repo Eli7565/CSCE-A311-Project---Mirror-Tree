@@ -172,7 +172,7 @@ vector<SortBattle> createSortStructs() {      // initializer function for sortin
 }
 
 
-int checkAnswers(SortBattle sort, vector<int> answers) {
+int checkAnswers(SortBattle& sort, vector<int>& answers) {
   vector<int> ansSheet = sort.qArray;
   if (sort.sortName == "Selection")
     selectionSort(ansSheet);
