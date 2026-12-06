@@ -9,7 +9,7 @@
 using namespace std;
 
 Node* generateTree(int floor, int ceil);
-void travel(Node* root);
+void travel(Node* plRoot, Entity player, Node* mirRoot, Entity mirror);
 
 int main() {
   srand(time(nullptr));
@@ -22,8 +22,16 @@ int main() {
   Entity Player = Entity(name, 5, 5, 20, 20, true, false);    // create player
   Entity Mirror = Entity("Mirror", 5, 5, 20, 20, false, false);    // create mirror
 
-  travel(
-  
+  travel(Map.getRoot(), Player, Map.getRoot(), Mirror);
+
+  cout << "You enter battle with the person who rises from the water!\n";
+
+  int victor = runBattle(Player, Mirror);
+
+  if (victor == 1)
+    cout << "Congratulations on your victory! Make sure to leave a like and a good review, and we hope you enjoyed Mirror Tree!\n\n";    // these are satire
+  else
+    cout << "Sadly, you lost. We hope you enjoyed Mirror Tree, and if you did, leave a like and a good review!\n\n";    // ''
   
   return 0;
 }
@@ -47,6 +55,7 @@ Node* generateTree(int floor, int ceil) {
 
 void travel(Node* plRoot, Entity player, Node* mirRoot, Entity mirror) {
   runEvent(root->getEvent(), player);
+  runMirEvent(mirRoot->getEvent(), mirror);
   
   while (true) {
     if (!root->getLeft() && !root->getRight()) {
@@ -59,10 +68,10 @@ void travel(Node* plRoot, Entity player, Node* mirRoot, Entity mirror) {
     cin >> ans;
 
     if (ans == 0) {
-      travel(root->getLeft());
+      travel(root->getLeft(), player, root->getRight(), mirror);
     }
     else if (ans == 1)
-      travel(root->getRight());
+      travel(root->getRight(), player, root->getLeft(), mirror);
     else {
       cout << "Invalid input. Please try again.\n";
       continue;
