@@ -45,7 +45,7 @@ void GameTree::add(int eventID, int nodeID) {      // add a node (using nodeID a
 }
 
 
-void GameTree::clearPath(int nodeID) {    // deletes node and all child nodes
+void GameTree::clearPath(int nodeID) {    // deletes node and all child nodes (for additional content in the future, not used in current version)
   if (root == nullptr)
     return;
 
