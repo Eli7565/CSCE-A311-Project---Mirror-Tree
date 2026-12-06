@@ -5,6 +5,6 @@
 #include "Entity.h"
 
 int runBattle(Entity* Player, Entity* Enemy);
-int playerMenu(Entity& Player);
+int playerMenu(Entity* Player);
 
 #endif   
