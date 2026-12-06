@@ -90,7 +90,22 @@ void runEvent(int ID, Entity player) {
     std::cout << "Sadly, your answer was not correct. Better luck next time!\n\n";
 }
 
+void runMirEvent(int ID, Entity mirror) {
+  vector<Event> events = generateEvents();
+  for (Event a : events) {
+    if (a.eventID == ID)
+      e = a;
+  }
 
+  if (e.statType == "MaxHP")
+    mirror->setMaxHP(player->getMaxHP() + e.statBoost);
+  else if (e.statType == "DEF")
+    mirror->setDEF(player->getDEF() + e.statBoost);
+  else
+    mirror->setATK(player->getATK() + e.statBoost);
+
+  std::cout << "Passing a pool of water, your reflection seems to flicker...\n";
+}
 
 
 
