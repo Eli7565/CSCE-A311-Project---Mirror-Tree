@@ -8,7 +8,6 @@
 #include "Sorting.h"
 
 void SortBattle::genQues() {          // generates a question for battle actions and returns number of correct answers
-  srand(std::time(nullptr));
   int var1;
   
   for (int i = 0; i < size; i++) {    // generate and store 10 random numbers between 0 and 9 in qArray
@@ -148,7 +147,6 @@ void heapSortHelper(vector<int>& array, int size = 10, int i) {
 
 SortBattle getSortQues() {      // middle way for sort structs to be randomly chosen for genQues() function
   vector<SortBattle> arr = createSortStructs();
-  srand(time(nullptr));
   int index = rand() % 6;
   arr[index].genQues();
   return arr[index];
