@@ -34,7 +34,7 @@ struct SortBattle {
 void selectionSort(std::vector<int>& array, int size);
 void insertionSort(std::vector<int>& array, int size);
 void bubbleSort(std::vector<int>& array, int size);
-void quickSort(std::vector<int>& array, int floor, int ciel);
+void quickSort(std::vector<int>& array, int floor, int ceil);
 int quickSortHelper(std::vector<int>& array, int floor, int ceil);
 void shellSort(std::vector<int>& array, int size);
 void heapSort(std::vector<int>& array, int size);
