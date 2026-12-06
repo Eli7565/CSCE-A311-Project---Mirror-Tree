@@ -14,21 +14,14 @@ void SortBattle::genQues() {          // generates a question for battle actions
     var1 = std::rand() % 10;    
     qArray.push_back(var1);
   }
-
-  for (int i = 0; i < 3; i++) {    // generate and store three unique indeces for the question
+  
+  int count = 0;
+  while (count < 3) {     // generate and store three unique indeces for the question
     var1 = std::rand() % size;
-    bool pass = false;
-    for (int a : indexArray) {
-      if (a == var1) {
-        pass = true;
-        break;
-      }
-    }
-    if (pass)
-      continue;
-    else
-      indexArray.push_back(var1);
-  }
+    bool dup = false;
+    for (int a : indexArray) if (a == var1) { dup = true; break; }
+    if (!dup) { indexArray.push_back(var1); count++; }
+  }   
     
   int count = 0;
   cout << "Using " << sortName << ", what are the values at the given indeces?\nIndeces: " << indexArray[0] << ", " << indexArray[1] << ", " << indexArray[2] << endl;
