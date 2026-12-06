@@ -9,7 +9,13 @@ Layout:
   4. Node.h - acts as Node's header file
   5. Entity.cpp - stores the Entity class
   6. Entity.h - acts as Entity's header file
-  7. main.cpp - wear the program is run and tested
+  7. main.cpp - where the program is run and tested
   8. Events.cpp - stores Event struct and all different possible events for the game
-  9. Combat.cpp - stores combat functions and processes for the game
-  10. Sorting.cpp - stores sorting functions
+  9. Events.h - header file for Events.cpp
+  10. Combat.cpp - stores combat functions and processes for the game
+  11. Combat.h - header file for Combat.cpp
+  12. Sorting.cpp - stores sorting functions
+  13. Sorting.h - header file for Sorting.cpp
+
+
+All you have to do to run the program is compile and run main.cpp!
