@@ -102,11 +102,11 @@ void runMirEvent(int ID, Entity mirror) {
   }
 
   if (e.statType == "MaxHP")
-    mirror->setMaxHP(player->getMaxHP() + e.statBoost);
+    mirror->setMaxHP(mirror->getMaxHP() + e.statBoost);
   else if (e.statType == "DEF")
-    mirror->setDEF(player->getDEF() + e.statBoost);
+    mirror->setDEF(mirror->getDEF() + e.statBoost);
   else
-    mirror->setATK(player->getATK() + e.statBoost);
+    mirror->setATK(mirror->getATK() + e.statBoost);
 
   std::cout << "Passing a pool of water, your reflection seems to flicker...\n";
 }
