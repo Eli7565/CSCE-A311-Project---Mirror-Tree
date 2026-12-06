@@ -53,9 +53,11 @@ Node* generateTree(int floor, int ceil) {
   return node;
 }
 
-void travel(Node* plRoot, Entity& player, Node* mirRoot, Entity& mirror) {
-  runEvent(plRoot->getEvent(), player);
-  runMirEvent(mirRoot->getEvent(), mirror);
+void travel(Node* plRoot, Entity& player, Node* mirRoot, Entity& mirror, bool isAgain = false) {
+  if (!isAgain) {
+    runEvent(plRoot->getEvent(), player);
+    runMirEvent(mirRoot->getEvent(), mirror);
+  }
   
   if (!plRoot->getLeft() && !plRoot->getRight()) {
     cout << "Your reflection in the water begins to stir...\n";
@@ -73,7 +75,7 @@ void travel(Node* plRoot, Entity& player, Node* mirRoot, Entity& mirror) {
     travel(plRoot->getRight(), player, mirRoot->getLeft(), mirror);
   else {
     cout << "Invalid input. Please try again.\n";
-    continue;
+    travel(plRoot, player, mirRoot, mirror, true);
   }
 }
 
