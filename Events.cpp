@@ -63,11 +63,9 @@ void runEvent(int ID, Entity& player) {
   vector<char> ans(answer);
   vector<int> vec;
   int temp = 0;
-  int ptr = 0;
 
   for (char chr : ans) {
     if (!(chr > 47 && chr <= 57)) {   // if not an int, remove and add temp to vec array
-      ans.erase(ans.begin() + ptr);
       vec.push_back(temp);
       temp = 0;
     }
@@ -75,8 +73,9 @@ void runEvent(int ID, Entity& player) {
       temp *= 10;                      // ex. 1st int = 2, second int = 3, so 23 should be stored in vec. 2 * 10 + 3
       temp += int(chr) - 48;
     }
-    ptr += 1;
   }
+
+  vec.push_back(temp);      // flush the last value into vec
 
   if (vec == e.answer) {
     std::cout << "Congratulations, you got it correct! You have gained a " << e.statType << " boost equal to " << e.statBoost << "!\n";
