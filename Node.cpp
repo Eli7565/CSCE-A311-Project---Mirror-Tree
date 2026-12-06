@@ -1,7 +1,7 @@
 // Node class code file
 #include "Node.h"
 
-Node::Node(int ID, int nodeNum, Node* leftptr = nullptr, Node* rightptr = nullptr) {
+Node::Node(int ID, int nodeNum, Node* leftptr, Node* rightptr) {
   left = leftptr;
   right = rightptr;
   nodeID = nodeNum;
