@@ -12,7 +12,7 @@ Entity::~Entity() {}
 
 // combat helper functions
 
-void Entity::attackOpp(Entity& opponent) {
+void Entity::attackOpp(Entity& opponent) {      // Function for dealing damage to an opponent
   SortBattle var = getSortQues();        // generates a random sort struct to use for a question
   std::string answer;    // will be in format of x,y,z with x, y, and z as integers in one string
   std::vector<int> answers;
@@ -41,7 +41,7 @@ void Entity::attackOpp(Entity& opponent) {
   opponent.takeDamage(int(ATK * dmgMod));
 }
 
-void Entity::takeDamage(int dmg) {
+void Entity::takeDamage(int dmg) {      // funciton for taking damage from an opponent
   int dmgBlock = 0;
   if (isDefending == true)        // call boolean operation to check if entity is defending (combat function -> Combat.cpp)
     dmgBlock = defCall(); 
@@ -52,13 +52,13 @@ void Entity::takeDamage(int dmg) {
     HP -= int(dmg - dmgBlock);
 }
 
-void Entity::heal(int amount) {
+void Entity::heal(int amount) {      // function to define the heal action for combat
   HP += amount;
   if (HP > maxHP)
     setHP(maxHP);
 }
 
-int Entity::defCall() {
+int Entity::defCall() {        // used to generate a question and decide damage block for when the entity is taking damage
   SortBattle var = getSortQues();        // generates a random sort struct to use for a question
   std::string answer;    // will be in format of x,y,z with x, y, and z as integers in one string
   std::vector<int> answers;
