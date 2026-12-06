@@ -31,11 +31,7 @@ vector<Event> generateEvents() {
   eventLore = "You notice a trail of hoof prints as you walk through the forest. You're starving, and would do anything for a piece of cooked meat. So, you start following the trail.";
   Event e6 = Event(eventLore, {4, 10, 3, 5, 1}, {0, 1, 4}, {3, 1, 10}, 3, "Heap Sort", "ATK", 7, 5, 5);
 
-  // Intro event
-  eventLore = "Welcome to the Mirror mini game!\n";
-  Event e7 = Event(eventLore, {}, {}, {}, 0, "", "", 0, 0, 6
-
-  return {e1, e2, e3, e4, e5, e6, e7};
+  return {e1, e2, e3, e4, e5, e6};
 }
 
 void runEvent(Event e) {
