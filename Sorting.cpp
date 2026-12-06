@@ -21,7 +21,7 @@ void SortBattle::genQues() {          // generates a question for battle actions
     for (int a : indexArray) {
       if (a == var1) {
         pass = true;
-        continue;
+        break;
       }
     }
     if (pass)
