@@ -36,6 +36,7 @@ vector<Event> generateEvents() {
 }
 
 void runEvent(int ID, Entity& player) {
+  Event e;
   vector<Event> events = generateEvents();
   for (Event a : events) {
     if (a.eventID == ID) {
@@ -80,32 +81,33 @@ void runEvent(int ID, Entity& player) {
   if (vec == e.answer) {
     std::cout << "Congratulations, you got it correct! You have gained a " << e.statType << " boost equal to " << e.statBoost << "!\n";
     if (e.statType == "MaxHP")
-      player->setMaxHP(player->getMaxHP() + e.statBoost);
+      player.setMaxHP(player.getMaxHP() + e.statBoost);
     else if (e.statType == "DEF")
-      player->setDEF(player->getDEF() + e.statBoost);
+      player.setDEF(player.getDEF() + e.statBoost);
     else
-      player->setATK(player->getATK() + e.statBoost);
+      player.setATK(player.getATK() + e.statBoost);
   }
   else 
     std::cout << "Sadly, your answer was not correct. Better luck next time!\n\n";
 }
 
 void runMirEvent(int ID, Entity& mirror) {
+  Event e;
   vector<Event> events = generateEvents();
   for (Event a : events) {
     if (a.eventID == ID) {
-      Event e = a;
+      e = a;
       break;
     }
     
   }
 
   if (e.statType == "MaxHP")
-    mirror->setMaxHP(mirror->getMaxHP() + e.statBoost);
+    mirror.setMaxHP(mirror.getMaxHP() + e.statBoost);
   else if (e.statType == "DEF")
-    mirror->setDEF(mirror->getDEF() + e.statBoost);
+    mirror.setDEF(mirror.getDEF() + e.statBoost);
   else
-    mirror->setATK(mirror->getATK() + e.statBoost);
+    mirror.setATK(mirror.getATK() + e.statBoost);
 
   std::cout << "Passing a pool of water, your reflection seems to flicker...\n";
 }
