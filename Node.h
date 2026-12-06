@@ -7,7 +7,7 @@ private:
   Node* left;
   Node* right;
 public:
-  Node(int ID, int nodeNum, Node* left, Node* right);
+  Node(int ID, int nodeNum, Node* left = nullptr, Node* right = nullptr);
   ~Node();
   Node* getLeft();
   Node* getRight();
