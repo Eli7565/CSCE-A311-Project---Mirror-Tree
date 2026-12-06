@@ -3,7 +3,7 @@
 
 class Entity {
 private:
-  std::string Name;
+  std::string name;
   int ATK;
   int DEF;
   int HP;
