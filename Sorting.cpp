@@ -42,7 +42,7 @@ SortBattle::SortBattle(std::string n, int s = 10) : sortName(n), size(s) {}
 
 // selection sort, insertion sort, bubble sort, quicksort, shell sort, heap sort
 
-void selectionSort(vector<int>& array, int size = 10) {
+void selectionSort(vector<int>& array, int size = 10) {        // All sort functions are relatively self-explanitory 
   for (int i = 0; i < size; i++) {
     int minIndex = i;
     for (int j = i + 1; j < size; j++) {
@@ -143,6 +143,7 @@ void heapSortHelper(vector<int>& array, int size = 10, int i) {
   }
 }
 
+// End of sort methods
 
 SortBattle getSortQues() {      // middle way for sort structs to be randomly chosen for genQues() function
   vector<SortBattle> arr = createSortStructs();
@@ -165,7 +166,7 @@ vector<SortBattle> createSortStructs() {      // initializer function for sortin
 }
 
 
-int checkAnswers(SortBattle& sort, vector<int>& answers) {
+int checkAnswers(SortBattle& sort, vector<int>& answers) {      // used to check player answers during combat
   vector<int> ansSheet = sort.qArray;
   if (sort.sortName == "Selection")
     selectionSort(ansSheet);
