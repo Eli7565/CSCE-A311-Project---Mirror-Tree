@@ -1,12 +1,11 @@
 // Node class code file
 #include "Node.h"
 
-Node::Node(int ID, int difficulty, int nodeNum, Node* leftptr = nullptr, Node* rightptr = nullptr) {
+Node::Node(int ID, int nodeNum, Node* leftptr = nullptr, Node* rightptr = nullptr) {
   left = leftptr;
   right = rightptr;
   nodeID = nodeNum;
   eventID = ID;
-  comDiff = difficulty;
 }
 
 Node::~Node() {
@@ -26,10 +25,6 @@ int Node::getEvent() {
   return eventID;
 }
 
-int Node::getDiff() {
-  return comDiff;
-}
-
 int Node::getNodeID() {
   return nodeID;
 }
@@ -46,9 +41,6 @@ void Node::setEvent(int newEvent) {
   eventID = newEvent;
 }
 
-void Node::setDiff(int newDiff) {
-  comDiff = newDiff;
-}
 
 
 
