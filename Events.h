@@ -18,6 +18,6 @@ struct Event {
 };
 
 vector<Event> generateEvents();
-void runEvent(Event e);
+void runEvent(int ID);
 
 #endif
