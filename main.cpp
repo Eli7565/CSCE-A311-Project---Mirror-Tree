@@ -57,28 +57,24 @@ void travel(Node* plRoot, Entity& player, Node* mirRoot, Entity& mirror) {
   runEvent(plRoot->getEvent(), player);
   runMirEvent(mirRoot->getEvent(), mirror);
   
-  while (true) {
-    if (!plRoot->getLeft() && !plRoot->getRight()) {
-      cout << "Your reflection in the water begins to stir...\n";
-      break;
-    }
-
-    cout << "Would you like to go left or right? (left = 0, right = 1): ";
-    int ans;
-    cin >> ans;
-
-    if (ans == 0) {
-      travel(plRoot->getLeft(), player, mirRoot->getRight(), mirror);
-    }
-    else if (ans == 1)
-      travel(plRoot->getRight(), player, mirRoot->getLeft(), mirror);
-    else {
-      cout << "Invalid input. Please try again.\n";
-      continue;
-    }
-    
+  if (!plRoot->getLeft() && !plRoot->getRight()) {
+    cout << "Your reflection in the water begins to stir...\n";
+    break;
   }
 
+  cout << "Would you like to go left or right? (left = 0, right = 1): ";
+  int ans;
+  cin >> ans;
+
+  if (ans == 0) {
+    travel(plRoot->getLeft(), player, mirRoot->getRight(), mirror);
+  }
+  else if (ans == 1)
+    travel(plRoot->getRight(), player, mirRoot->getLeft(), mirror);
+  else {
+    cout << "Invalid input. Please try again.\n";
+    continue;
+  }
 }
 
 
