@@ -19,5 +19,6 @@ struct Event {
 
 vector<Event> generateEvents();
 void runEvent(int ID, Entity player);
+void runMirEvent(int ID, Entity mirror);
 
 #endif
