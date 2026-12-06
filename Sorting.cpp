@@ -87,9 +87,9 @@ void bubbleSort(vector<int>& array, int size = 10) {
 
 void quickSort(vector<int>& array, int floor = 0, int ceil = 9) {
   if (floor < ceil) {
-    int var = quickSortHelper(array, floor, ciel);
+    int var = quickSortHelper(array, floor, ceil);
     quickSort(array, floor, var - 1);
-    quickSort(array, var + 1, ciel);
+    quickSort(array, var + 1, ceil);
   }
 }
 
