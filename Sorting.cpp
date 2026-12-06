@@ -108,7 +108,7 @@ int quickSortHelper(vector<int>& array, int floor, int ceil) {
 
 void shellSort(vector<int>& array, int size = 10) {
   for (int i = size / 2; i > 0; i /= 2) {
-    for (int j = i; i < size; j++) {
+    for (int j = i; j < size; j++) {
       int temp = array[j];
       int k;
       for (k = j; k >= i && array[k - i] > temp; k -= i)
