@@ -6,12 +6,76 @@
 #include "GameTree.h"
 #include "Combat.h"
 #include "Sorting.h"
-
 using namespace std;
+
+Node* generateTree(int floor, int ceil);
+void travel(Node* root);
 
 int main() {
   srand(time(nullptr));
-  GameTree Map = GameTree();
-  Map.add(
+  GameTree Map = GameTree(generateTree(1, 31));      // generate map
+
+  cout << "What would you like your character to be called? Enter here: ";
+  string name;
+  cin >> name;
+
+  Entity Player = Entity(name, 5, 5, 20, 20, true, false);    // create player
+  Entity Mirror = Entity("Mirror", 5, 5, 20, 20, false, false);    // create mirror
+
+  
+  
   return 0;
 }
+
+
+Node* generateTree(int floor, int ceil) {
+  int val = rand() % 6;
+  
+  if (floor > ceil) 
+    return nullptr;
+  if (floor == ceil)
+    return new Node(val, floor);
+
+  int middle = (floor + ceil) / 2;
+  Node* node = new Node(val, middle);
+
+  node->setLeft(generateTree(floor, middle - 1);
+  node->setRight(generateTree(middle + 1, ceil);
+  return node;
+}
+
+void travel(Node* root) {
+  runEvent(root->getEvent());
+  while (true) {
+    if (!root->getLeft() && !root->getRight()) {
+      cout << "Your reflection in the water begins to stir...\n";
+      break;
+    }
+
+    cout << "Would you like to go left or right? (left = 0, right = 1): ";
+    int ans;
+    cin >> ans;
+
+    if (ans == 0) {
+      root = root->getLeft();
+    }
+    
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
