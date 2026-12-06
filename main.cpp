@@ -45,8 +45,8 @@ Node* generateTree(int floor, int ceil) {
   return node;
 }
 
-void travel(Node* root) {
-  runEvent(root->getEvent());
+void travel(Node* plRoot, Entity player, Node* mirRoot, Entity mirror) {
+  runEvent(root->getEvent(), player);
   
   while (true) {
     if (!root->getLeft() && !root->getRight()) {
