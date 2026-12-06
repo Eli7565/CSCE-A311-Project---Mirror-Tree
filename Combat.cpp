@@ -4,7 +4,7 @@
 #include "Combat.h"
 using namespace std;
 
-int runBattle(Entity* Player, Entity* Enemy) {
+int runBattle(Entity* Player, Entity* Enemy) {      // Runs the turn-based battle system while processing actions and tying combat functions together
   int turnDef;
   while (Player->getHP() != 0 && Enemy->getHP() != 0) {
     cout << "Your Remaining Health: " << Player->getHP() << "\nEnemy's Remaining Health: " << Enemy->getHP() << endl;          // display player and enemy health each turn
@@ -48,7 +48,7 @@ int runBattle(Entity* Player, Entity* Enemy) {
   return 2;
 }
 
-int playerMenu(Entity* Player) {
+int playerMenu(Entity* Player) {      // Acts as the player's interaction interface for combat desicions
   while (true) {
     cout << "Actions:\n1. Defend\n2. Attack\n3. Heal\n4. See Stats\n";
     int action;
