@@ -2,7 +2,7 @@
 #include "GameTree.h"
 
 
-GameTree::GameTree(Node* root = nullptr) : root(root) {}
+GameTree::GameTree(Node* root) : root(root) {}
 
 GameTree::~GameTree() {
   delete root;
