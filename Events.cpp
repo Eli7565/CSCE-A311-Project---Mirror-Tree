@@ -35,7 +35,7 @@ vector<Event> generateEvents() {
   return {e1, e2, e3, e4, e5, e6};
 }
 
-void runEvent(int ID, Entity player) {
+void runEvent(int ID, Entity& player) {
   vector<Event> events = generateEvents();
   for (Event a : events) {
     if (a.eventID == ID) {
@@ -91,7 +91,7 @@ void runEvent(int ID, Entity player) {
     std::cout << "Sadly, your answer was not correct. Better luck next time!\n\n";
 }
 
-void runMirEvent(int ID, Entity mirror) {
+void runMirEvent(int ID, Entity& mirror) {
   vector<Event> events = generateEvents();
   for (Event a : events) {
     if (a.eventID == ID) {
